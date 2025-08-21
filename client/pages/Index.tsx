@@ -208,7 +208,7 @@ export default function Index() {
                   sparkPosition="left"
                   className="w-full py-3 sm:py-4 mb-3 sm:mb-4 touch-manipulation"
                 >
-                  View Product Details
+                  {heroData.primary_cta}
                   <ShoppingCart className="ml-2 sm:ml-3 h-5 w-5 sm:h-6 sm:w-6" />
                 </Button>
 
@@ -218,7 +218,7 @@ export default function Index() {
                   size="xl"
                   className="w-full py-3 sm:py-4 border-2 border-blue-600 text-blue-600 hover:bg-blue-50 touch-manipulation"
                 >
-                  Learn More About This Product
+                  {heroData.secondary_cta}
                 </Button>
               </div>
 
