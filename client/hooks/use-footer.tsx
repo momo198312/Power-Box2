@@ -70,7 +70,12 @@ export function FooterProvider({ children }: { children: ReactNode }) {
         if (error.code === "PGRST116" || error.code === "42P01") {
           console.info("Footer table not found, using default data");
         } else {
-          console.error("Error loading footer data:", error);
+          console.error("Error loading footer data:", {
+            message: error.message,
+            code: error.code,
+            details: error.details,
+            hint: error.hint,
+          });
         }
         return;
       }
@@ -79,6 +84,7 @@ export function FooterProvider({ children }: { children: ReactNode }) {
         setFooterData({ ...defaultFooterData, ...data.content });
       }
     } catch (error) {
+      console.error("Database connection error for footer:", error instanceof Error ? error.message : String(error));
       console.info("Using default footer data due to database connection issue");
     } finally {
       setIsLoading(false);
