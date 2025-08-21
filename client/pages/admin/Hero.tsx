@@ -285,49 +285,34 @@ export default function Hero() {
               <CardTitle>Pricing</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <Label htmlFor="old-price">Old Price ($)</Label>
-                  <Input
-                    id="old-price"
-                    type="number"
-                    min="0"
-                    step="0.01"
-                    value={heroData.old_price}
-                    onChange={(e) =>
-                      handlePriceChange("old_price", e.target.value)
-                    }
-                    className="mt-1"
-                  />
-                </div>
-                <div>
-                  <Label htmlFor="new-price">New Price ($)</Label>
-                  <Input
-                    id="new-price"
-                    type="number"
-                    min="0"
-                    step="0.01"
-                    value={heroData.new_price}
-                    onChange={(e) =>
-                      handlePriceChange("new_price", e.target.value)
-                    }
-                    className="mt-1"
-                  />
-                </div>
+              <div>
+                <Label htmlFor="sale-price">Sale Price ($)</Label>
+                <Input
+                  id="sale-price"
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  value={localHeroData.sale_price}
+                  onChange={(e) => handlePriceChange(e.target.value)}
+                  className="mt-1"
+                />
               </div>
               <div className="p-3 bg-gray-50 rounded-lg">
                 <p className="text-sm font-medium">Preview:</p>
                 <div className="flex items-center gap-2 mt-1">
                   <span className="text-gray-500 line-through">
-                    ${heroData.old_price.toFixed(2)}
+                    ${(localHeroData.sale_price * 1.3).toFixed(2)}
                   </span>
                   <span className="text-green-600 font-bold text-lg">
-                    ${heroData.new_price.toFixed(2)}
+                    ${localHeroData.sale_price.toFixed(2)}
                   </span>
                   <Badge variant="secondary" className="text-xs">
-                    Save ${(heroData.old_price - heroData.new_price).toFixed(2)}
+                    Save ${(localHeroData.sale_price * 0.3).toFixed(2)}
                   </Badge>
                 </div>
+                <p className="text-xs text-gray-500 mt-2">
+                  Note: Regular price is automatically calculated as sale price × 1.3
+                </p>
               </div>
             </CardContent>
           </Card>
