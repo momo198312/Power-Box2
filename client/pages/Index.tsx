@@ -258,7 +258,7 @@ export default function Index() {
         >
           <div className="max-w-6xl mx-auto">
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-center text-gray-900 mb-8 sm:mb-12 lg:mb-16">
-              Why Choose Our Nutritious Snack Box?
+              {whyChooseData.title}
             </h2>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
