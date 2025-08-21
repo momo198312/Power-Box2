@@ -74,6 +74,17 @@ const ReviewCard = ({
 );
 
 export function CustomerReviews() {
+  const { reviewsData } = useReviews();
+
+  // Map backend reviews data to component format with placeholder photos
+  const customerReviews: CustomerReview[] = reviewsData.reviews.map((review, index) => ({
+    id: index + 1,
+    name: review.name,
+    photo: defaultPhotos[index % defaultPhotos.length],
+    rating: review.rating,
+    review: review.text,
+  }));
+
   // Double the array for seamless infinite scroll
   const extendedReviews = [...customerReviews, ...customerReviews];
 
