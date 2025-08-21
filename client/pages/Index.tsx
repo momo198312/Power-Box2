@@ -1,5 +1,12 @@
 import { useState, useEffect } from "react";
 import { useTracking } from "@/hooks/use-seo";
+import { useHero } from "@/hooks/use-hero";
+import { useWhyChoose } from "@/hooks/use-why-choose";
+import { useProductGallery } from "@/hooks/use-product-gallery";
+import { useTrust } from "@/hooks/use-trust";
+import { useReviews } from "@/hooks/use-reviews";
+import { useOfferPricing } from "@/hooks/use-offer-pricing";
+import { useFooter } from "@/hooks/use-footer";
 import { motion } from "framer-motion";
 import {
   Star,
