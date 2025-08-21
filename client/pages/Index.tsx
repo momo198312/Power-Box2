@@ -85,7 +85,7 @@ export default function Index() {
     // Actually redirect to Walmart
     console.log("Proceeding to Walmart checkout");
     // Track add to cart / purchase intent
-    trackAddToCart("Nutritious Snack Box - 42 Count", salePrice);
+    trackAddToCart("Nutritious Snack Box - 42 Count", heroData.sale_price);
     const link = document.createElement("a");
     link.href = walmartUrl;
     link.target = "_blank";
