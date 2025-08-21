@@ -233,8 +233,8 @@ export default function Index() {
                 >
                   <div className="backdrop-blur-xl bg-white/20 rounded-3xl p-8 shadow-2xl border border-white/30">
                     <img
-                      src={productImages[0]}
-                      alt="Nutritious Snack Box with Breakfast Bars and Delicious Chips - 42 Count"
+                      src={heroData.main_image}
+                      alt={heroData.title}
                       className="w-full h-auto rounded-2xl shadow-lg"
                       loading="eager"
                       width={800}
