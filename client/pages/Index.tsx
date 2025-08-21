@@ -124,8 +124,7 @@ export default function Index() {
               {/* Left Column - Content */}
               <div>
                 <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-4 sm:mb-6 leading-tight">
-                  Nutritious Snack Box with Breakfast Bars and Delicious Chips |
-                  Gift A Snack (42 Count)
+                  {heroData.title}
                 </h1>
 
                 {/* Rating */}
