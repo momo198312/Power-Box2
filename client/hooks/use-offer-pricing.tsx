@@ -72,7 +72,12 @@ export function OfferPricingProvider({ children }: { children: ReactNode }) {
         if (error.code === "PGRST116" || error.code === "42P01") {
           console.info("Offer pricing table not found, using default data");
         } else {
-          console.error("Error loading offer pricing data:", error);
+          console.error("Error loading offer pricing data:", {
+            message: error.message,
+            code: error.code,
+            details: error.details,
+            hint: error.hint,
+          });
         }
         return;
       }
@@ -81,6 +86,7 @@ export function OfferPricingProvider({ children }: { children: ReactNode }) {
         setOfferPricingData({ ...defaultOfferPricingData, ...data.content });
       }
     } catch (error) {
+      console.error("Database connection error for offer pricing:", error instanceof Error ? error.message : String(error));
       console.info("Using default offer pricing data due to database connection issue");
     } finally {
       setIsLoading(false);
