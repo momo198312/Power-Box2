@@ -435,11 +435,11 @@ export default function Index() {
         >
           <div className="max-w-6xl mx-auto">
             <h2 className="text-3xl sm:text-4xl font-bold text-center text-gray-900 mb-16">
-              See What's Inside Your Box
+              {productGalleryData.title}
             </h2>
 
             <div className="grid md:grid-cols-3 gap-8">
-              {productImages.map((image, index) => (
+              {productGalleryData.images.map((image, index) => (
                 <motion.div
                   key={index}
                   whileHover={{ scale: 1.05 }}
@@ -447,8 +447,8 @@ export default function Index() {
                   className="group relative overflow-hidden rounded-2xl shadow-xl cursor-pointer"
                 >
                   <img
-                    src={image}
-                    alt={`Product view ${index + 1}`}
+                    src={image.url}
+                    alt={image.alt}
                     className="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500"
                     loading="lazy"
                     width={800}
@@ -457,11 +457,7 @@ export default function Index() {
                   <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
                   <div className="absolute bottom-4 left-4 text-white">
                     <h3 className="font-semibold text-lg">
-                      {index === 0
-                        ? "Complete Collection"
-                        : index === 1
-                          ? "Inside View"
-                          : "Beautiful Packaging"}
+                      {image.title}
                     </h3>
                   </div>
                 </motion.div>
