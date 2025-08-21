@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { Star, Quote } from "lucide-react";
+import { useReviews } from "@/hooks/use-reviews";
 
 interface CustomerReview {
   id: number;
