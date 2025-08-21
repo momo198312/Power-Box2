@@ -29,47 +29,44 @@ export default function Hero() {
   }, [heroData]);
 
   const handleTitleChange = (value: string) => {
-    setHeroData((prev) => ({ ...prev, title: value }));
+    setLocalHeroData((prev) => ({ ...prev, title: value }));
   };
 
   const handleRatingChange = (value: string) => {
     const rating = parseFloat(value);
     if (!isNaN(rating) && rating >= 0 && rating <= 5) {
-      setHeroData((prev) => ({ ...prev, rating }));
+      setLocalHeroData((prev) => ({ ...prev, rating }));
     }
   };
 
   const adjustRating = (increment: number) => {
-    const newRating = Math.max(0, Math.min(5, heroData.rating + increment));
-    setHeroData((prev) => ({ ...prev, rating: newRating }));
+    const newRating = Math.max(0, Math.min(5, localHeroData.rating + increment));
+    setLocalHeroData((prev) => ({ ...prev, rating: newRating }));
   };
 
   const handleReviewsCountChange = (value: string) => {
     const count = parseInt(value);
     if (!isNaN(count) && count >= 0) {
-      setHeroData((prev) => ({ ...prev, reviews_count: count }));
+      setLocalHeroData((prev) => ({ ...prev, reviews_count: count }));
     }
   };
 
-  const handlePriceChange = (
-    field: "old_price" | "new_price",
-    value: string,
-  ) => {
+  const handlePriceChange = (value: string) => {
     const price = parseFloat(value);
     if (!isNaN(price) && price >= 0) {
-      setHeroData((prev) => ({ ...prev, [field]: price }));
+      setLocalHeroData((prev) => ({ ...prev, sale_price: price }));
     }
   };
 
   const addFeature = () => {
-    setHeroData((prev) => ({
+    setLocalHeroData((prev) => ({
       ...prev,
       features: [...prev.features, ""],
     }));
   };
 
   const updateFeature = (index: number, value: string) => {
-    setHeroData((prev) => ({
+    setLocalHeroData((prev) => ({
       ...prev,
       features: prev.features.map((feature, i) =>
         i === index ? value : feature,
@@ -78,29 +75,36 @@ export default function Hero() {
   };
 
   const removeFeature = (index: number) => {
-    if (heroData.features.length > 1) {
-      setHeroData((prev) => ({
+    if (localHeroData.features.length > 1) {
+      setLocalHeroData((prev) => ({
         ...prev,
         features: prev.features.filter((_, i) => i !== index),
       }));
     }
   };
 
-  const handleButtonChange = (
-    buttonType: "view_product_details" | "learn_more",
-    field: string,
-    value: string,
-  ) => {
-    setHeroData((prev) => ({
-      ...prev,
-      buttons: {
-        ...prev.buttons,
-        [buttonType]: {
-          ...prev.buttons[buttonType],
-          [field]: value,
-        },
-      },
-    }));
+  const handlePrimaryCTAChange = (value: string) => {
+    setLocalHeroData((prev) => ({ ...prev, primary_cta: value }));
+  };
+
+  const handleSecondaryCTAChange = (value: string) => {
+    setLocalHeroData((prev) => ({ ...prev, secondary_cta: value }));
+  };
+
+  const handleDeliveryTextChange = (value: string) => {
+    setLocalHeroData((prev) => ({ ...prev, delivery_text: value }));
+  };
+
+  const handleUrgencyTextChange = (value: string) => {
+    setLocalHeroData((prev) => ({ ...prev, urgency_text: value }));
+  };
+
+  const handleWalmartUrlChange = (value: string) => {
+    setLocalHeroData((prev) => ({ ...prev, walmart_url: value }));
+  };
+
+  const handleImageChange = (value: string) => {
+    setLocalHeroData((prev) => ({ ...prev, main_image: value }));
   };
 
   const handleImageUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -109,7 +113,7 @@ export default function Hero() {
       // In a real implementation, you would upload to a storage service
       // For now, we'll create a temporary URL
       const imageUrl = URL.createObjectURL(file);
-      setHeroData((prev) => ({ ...prev, hero_image: imageUrl }));
+      setLocalHeroData((prev) => ({ ...prev, main_image: imageUrl }));
     }
   };
 
