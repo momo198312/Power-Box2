@@ -15,6 +15,8 @@ import {
   Upload,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useHero } from "@/hooks/use-hero";
+import { supabase } from "@/lib/supabaseClient";
 
 interface HeroData {
   title: string;
