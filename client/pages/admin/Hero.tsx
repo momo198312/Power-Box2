@@ -15,100 +15,61 @@ import {
   Upload,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-
-interface HeroData {
-  title: string;
-  rating: number;
-  reviews_count: number;
-  old_price: number;
-  new_price: number;
-  features: string[];
-  buttons: {
-    view_product_details: {
-      label: string;
-      popup_link: string;
-    };
-    learn_more: {
-      label: string;
-      url: string;
-    };
-  };
-  hero_image: string;
-}
-
-const defaultHeroData: HeroData = {
-  title:
-    "Nutritious Snack Box with Breakfast Bars and Delicious Chips | Gift A Snack (42 Count)",
-  rating: 4.6,
-  reviews_count: 23,
-  old_price: 42.99,
-  new_price: 31.95,
-  features: [
-    "Fresh & high-quality snacks",
-    "Walmart+ offer eligible",
-    "Fast & reliable delivery",
-    "Limited stock available",
-  ],
-  buttons: {
-    view_product_details: {
-      label: "View Product Details",
-      popup_link: "",
-    },
-    learn_more: {
-      label: "Learn More About This Product",
-      url: "",
-    },
-  },
-  hero_image: "",
-};
+import { useHero } from "@/hooks/use-hero";
+import { supabase } from "@/lib/supabaseClient";
 
 export default function Hero() {
-  const [heroData, setHeroData] = useState<HeroData>(defaultHeroData);
-  const [isLoading, setIsLoading] = useState(false);
+  const { heroData, updateHeroData, isLoading } = useHero();
+  const [localHeroData, setLocalHeroData] = useState(heroData);
   const [isSaving, setIsSaving] = useState(false);
 
+  // Update local data when hero data changes
+  useEffect(() => {
+    setLocalHeroData(heroData);
+  }, [heroData]);
+
   const handleTitleChange = (value: string) => {
-    setHeroData((prev) => ({ ...prev, title: value }));
+    setLocalHeroData((prev) => ({ ...prev, title: value }));
   };
 
   const handleRatingChange = (value: string) => {
     const rating = parseFloat(value);
     if (!isNaN(rating) && rating >= 0 && rating <= 5) {
-      setHeroData((prev) => ({ ...prev, rating }));
+      setLocalHeroData((prev) => ({ ...prev, rating }));
     }
   };
 
   const adjustRating = (increment: number) => {
-    const newRating = Math.max(0, Math.min(5, heroData.rating + increment));
-    setHeroData((prev) => ({ ...prev, rating: newRating }));
+    const newRating = Math.max(
+      0,
+      Math.min(5, localHeroData.rating + increment),
+    );
+    setLocalHeroData((prev) => ({ ...prev, rating: newRating }));
   };
 
   const handleReviewsCountChange = (value: string) => {
     const count = parseInt(value);
     if (!isNaN(count) && count >= 0) {
-      setHeroData((prev) => ({ ...prev, reviews_count: count }));
+      setLocalHeroData((prev) => ({ ...prev, reviews_count: count }));
     }
   };
 
-  const handlePriceChange = (
-    field: "old_price" | "new_price",
-    value: string,
-  ) => {
+  const handlePriceChange = (value: string) => {
     const price = parseFloat(value);
     if (!isNaN(price) && price >= 0) {
-      setHeroData((prev) => ({ ...prev, [field]: price }));
+      setLocalHeroData((prev) => ({ ...prev, sale_price: price }));
     }
   };
 
   const addFeature = () => {
-    setHeroData((prev) => ({
+    setLocalHeroData((prev) => ({
       ...prev,
       features: [...prev.features, ""],
     }));
   };
 
   const updateFeature = (index: number, value: string) => {
-    setHeroData((prev) => ({
+    setLocalHeroData((prev) => ({
       ...prev,
       features: prev.features.map((feature, i) =>
         i === index ? value : feature,
@@ -117,29 +78,36 @@ export default function Hero() {
   };
 
   const removeFeature = (index: number) => {
-    if (heroData.features.length > 1) {
-      setHeroData((prev) => ({
+    if (localHeroData.features.length > 1) {
+      setLocalHeroData((prev) => ({
         ...prev,
         features: prev.features.filter((_, i) => i !== index),
       }));
     }
   };
 
-  const handleButtonChange = (
-    buttonType: "view_product_details" | "learn_more",
-    field: string,
-    value: string,
-  ) => {
-    setHeroData((prev) => ({
-      ...prev,
-      buttons: {
-        ...prev.buttons,
-        [buttonType]: {
-          ...prev.buttons[buttonType],
-          [field]: value,
-        },
-      },
-    }));
+  const handlePrimaryCTAChange = (value: string) => {
+    setLocalHeroData((prev) => ({ ...prev, primary_cta: value }));
+  };
+
+  const handleSecondaryCTAChange = (value: string) => {
+    setLocalHeroData((prev) => ({ ...prev, secondary_cta: value }));
+  };
+
+  const handleDeliveryTextChange = (value: string) => {
+    setLocalHeroData((prev) => ({ ...prev, delivery_text: value }));
+  };
+
+  const handleUrgencyTextChange = (value: string) => {
+    setLocalHeroData((prev) => ({ ...prev, urgency_text: value }));
+  };
+
+  const handleWalmartUrlChange = (value: string) => {
+    setLocalHeroData((prev) => ({ ...prev, walmart_url: value }));
+  };
+
+  const handleImageChange = (value: string) => {
+    setLocalHeroData((prev) => ({ ...prev, main_image: value }));
   };
 
   const handleImageUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -148,22 +116,31 @@ export default function Hero() {
       // In a real implementation, you would upload to a storage service
       // For now, we'll create a temporary URL
       const imageUrl = URL.createObjectURL(file);
-      setHeroData((prev) => ({ ...prev, hero_image: imageUrl }));
+      setLocalHeroData((prev) => ({ ...prev, main_image: imageUrl }));
     }
   };
 
   const handleSave = async () => {
     setIsSaving(true);
     try {
-      // Here you would save to your backend/database
-      // For now, we'll just simulate a save operation
-      console.log("Saving hero data:", heroData);
+      console.log("Saving hero data:", localHeroData);
 
-      // Simulate API call
-      await new Promise((resolve) => setTimeout(resolve, 1000));
+      // Save to Supabase
+      const { data, error } = await supabase
+        .from("hero_section")
+        .upsert({
+          id: 1, // Use fixed ID for singleton pattern
+          content: localHeroData,
+          updated_at: new Date().toISOString(),
+        })
+        .select();
 
-      // You could save to localStorage, send to API, etc.
-      localStorage.setItem("hero_section", JSON.stringify(heroData));
+      if (error) {
+        throw error;
+      }
+
+      // Update the global state
+      updateHeroData(localHeroData);
 
       alert("Hero section saved successfully!");
     } catch (error) {
@@ -173,19 +150,6 @@ export default function Hero() {
       setIsSaving(false);
     }
   };
-
-  // Load data on component mount
-  useEffect(() => {
-    const savedData = localStorage.getItem("hero_section");
-    if (savedData) {
-      try {
-        const parsed = JSON.parse(savedData);
-        setHeroData(parsed);
-      } catch (error) {
-        console.error("Error loading saved data:", error);
-      }
-    }
-  }, []);
 
   return (
     <div className="space-y-6">
@@ -222,7 +186,7 @@ export default function Hero() {
             </CardHeader>
             <CardContent>
               <Textarea
-                value={heroData.title}
+                value={localHeroData.title}
                 onChange={(e) => handleTitleChange(e.target.value)}
                 placeholder="Enter the main hero title..."
                 className="min-h-[100px]"
@@ -245,7 +209,7 @@ export default function Hero() {
                     min="0"
                     max="5"
                     step="0.1"
-                    value={heroData.rating}
+                    value={localHeroData.rating}
                     onChange={(e) => handleRatingChange(e.target.value)}
                     className="mt-1"
                   />
@@ -257,7 +221,7 @@ export default function Hero() {
                       variant="outline"
                       size="sm"
                       onClick={() => adjustRating(-0.1)}
-                      disabled={heroData.rating <= 0}
+                      disabled={localHeroData.rating <= 0}
                     >
                       -
                     </Button>
@@ -265,7 +229,7 @@ export default function Hero() {
                       variant="outline"
                       size="sm"
                       onClick={() => adjustRating(0.1)}
-                      disabled={heroData.rating >= 5}
+                      disabled={localHeroData.rating >= 5}
                     >
                       +
                     </Button>
@@ -281,16 +245,18 @@ export default function Hero() {
                       key={i}
                       className={cn(
                         "h-5 w-5",
-                        i < Math.floor(heroData.rating)
+                        i < Math.floor(localHeroData.rating)
                           ? "text-yellow-400 fill-current"
-                          : i < heroData.rating
+                          : i < localHeroData.rating
                             ? "text-yellow-400 fill-current"
                             : "text-gray-300",
                       )}
                     />
                   ))}
                 </div>
-                <Badge variant="secondary">{heroData.rating.toFixed(1)}</Badge>
+                <Badge variant="secondary">
+                  {localHeroData.rating.toFixed(1)}
+                </Badge>
               </div>
             </CardContent>
           </Card>
@@ -307,13 +273,13 @@ export default function Hero() {
                   id="reviews"
                   type="number"
                   min="0"
-                  value={heroData.reviews_count}
+                  value={localHeroData.reviews_count}
                   onChange={(e) => handleReviewsCountChange(e.target.value)}
                   className="w-24"
                 />
               </div>
               <p className="text-sm text-gray-500 mt-2">
-                Preview: "from {heroData.reviews_count} reviews"
+                Preview: "from {localHeroData.reviews_count} reviews"
               </p>
             </CardContent>
           </Card>
@@ -324,49 +290,35 @@ export default function Hero() {
               <CardTitle>Pricing</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <Label htmlFor="old-price">Old Price ($)</Label>
-                  <Input
-                    id="old-price"
-                    type="number"
-                    min="0"
-                    step="0.01"
-                    value={heroData.old_price}
-                    onChange={(e) =>
-                      handlePriceChange("old_price", e.target.value)
-                    }
-                    className="mt-1"
-                  />
-                </div>
-                <div>
-                  <Label htmlFor="new-price">New Price ($)</Label>
-                  <Input
-                    id="new-price"
-                    type="number"
-                    min="0"
-                    step="0.01"
-                    value={heroData.new_price}
-                    onChange={(e) =>
-                      handlePriceChange("new_price", e.target.value)
-                    }
-                    className="mt-1"
-                  />
-                </div>
+              <div>
+                <Label htmlFor="sale-price">Sale Price ($)</Label>
+                <Input
+                  id="sale-price"
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  value={localHeroData.sale_price}
+                  onChange={(e) => handlePriceChange(e.target.value)}
+                  className="mt-1"
+                />
               </div>
               <div className="p-3 bg-gray-50 rounded-lg">
                 <p className="text-sm font-medium">Preview:</p>
                 <div className="flex items-center gap-2 mt-1">
                   <span className="text-gray-500 line-through">
-                    ${heroData.old_price.toFixed(2)}
+                    ${(localHeroData.sale_price * 1.3).toFixed(2)}
                   </span>
                   <span className="text-green-600 font-bold text-lg">
-                    ${heroData.new_price.toFixed(2)}
+                    ${localHeroData.sale_price.toFixed(2)}
                   </span>
                   <Badge variant="secondary" className="text-xs">
-                    Save ${(heroData.old_price - heroData.new_price).toFixed(2)}
+                    Save ${(localHeroData.sale_price * 0.3).toFixed(2)}
                   </Badge>
                 </div>
+                <p className="text-xs text-gray-500 mt-2">
+                  Note: Regular price is automatically calculated as sale price
+                  × 1.3
+                </p>
               </div>
             </CardContent>
           </Card>
@@ -378,60 +330,59 @@ export default function Hero() {
             </CardHeader>
             <CardContent className="space-y-4">
               <div>
-                <Label htmlFor="btn1-label">Button 1 - Label</Label>
+                <Label htmlFor="primary-cta">Primary Button Text</Label>
                 <Input
-                  id="btn1-label"
-                  value={heroData.buttons.view_product_details.label}
-                  onChange={(e) =>
-                    handleButtonChange(
-                      "view_product_details",
-                      "label",
-                      e.target.value,
-                    )
-                  }
+                  id="primary-cta"
+                  value={localHeroData.primary_cta}
+                  onChange={(e) => handlePrimaryCTAChange(e.target.value)}
                   className="mt-1"
+                  placeholder="View Product Details"
                 />
               </div>
+
               <div>
-                <Label htmlFor="btn1-popup">Button 1 - Popup Modal Link</Label>
+                <Label htmlFor="secondary-cta">Secondary Button Text</Label>
                 <Input
-                  id="btn1-popup"
-                  value={heroData.buttons.view_product_details.popup_link}
-                  onChange={(e) =>
-                    handleButtonChange(
-                      "view_product_details",
-                      "popup_link",
-                      e.target.value,
-                    )
-                  }
-                  placeholder="Enter popup modal link..."
+                  id="secondary-cta"
+                  value={localHeroData.secondary_cta}
+                  onChange={(e) => handleSecondaryCTAChange(e.target.value)}
                   className="mt-1"
+                  placeholder="Learn More About This Product"
                 />
               </div>
 
               <Separator />
 
               <div>
-                <Label htmlFor="btn2-label">Button 2 - Label</Label>
+                <Label htmlFor="delivery-text">Delivery Text</Label>
                 <Input
-                  id="btn2-label"
-                  value={heroData.buttons.learn_more.label}
-                  onChange={(e) =>
-                    handleButtonChange("learn_more", "label", e.target.value)
-                  }
+                  id="delivery-text"
+                  value={localHeroData.delivery_text}
+                  onChange={(e) => handleDeliveryTextChange(e.target.value)}
                   className="mt-1"
+                  placeholder="Fast & reliable delivery"
                 />
               </div>
+
               <div>
-                <Label htmlFor="btn2-url">Button 2 - URL</Label>
+                <Label htmlFor="urgency-text">Urgency Text</Label>
                 <Input
-                  id="btn2-url"
-                  value={heroData.buttons.learn_more.url}
-                  onChange={(e) =>
-                    handleButtonChange("learn_more", "url", e.target.value)
-                  }
-                  placeholder="https://example.com"
+                  id="urgency-text"
+                  value={localHeroData.urgency_text}
+                  onChange={(e) => handleUrgencyTextChange(e.target.value)}
                   className="mt-1"
+                  placeholder="Limited stock available"
+                />
+              </div>
+
+              <div>
+                <Label htmlFor="walmart-url">Walmart URL</Label>
+                <Input
+                  id="walmart-url"
+                  value={localHeroData.walmart_url}
+                  onChange={(e) => handleWalmartUrlChange(e.target.value)}
+                  className="mt-1"
+                  placeholder="https://www.walmart.com/..."
                 />
               </div>
             </CardContent>
@@ -457,7 +408,7 @@ export default function Hero() {
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
-              {heroData.features.map((feature, index) => (
+              {localHeroData.features.map((feature, index) => (
                 <div key={index} className="flex items-center gap-2">
                   <div className="flex-1">
                     <Input
@@ -470,7 +421,7 @@ export default function Hero() {
                     variant="outline"
                     size="sm"
                     onClick={() => removeFeature(index)}
-                    disabled={heroData.features.length === 1}
+                    disabled={localHeroData.features.length === 1}
                     className="text-red-600 hover:text-red-700"
                   >
                     <Trash2 className="w-4 h-4" />
@@ -487,10 +438,10 @@ export default function Hero() {
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center">
-                {heroData.hero_image ? (
+                {localHeroData.main_image ? (
                   <div className="space-y-4">
                     <img
-                      src={heroData.hero_image}
+                      src={localHeroData.main_image}
                       alt="Hero preview"
                       className="max-w-full h-32 object-contain mx-auto rounded"
                     />
@@ -533,18 +484,13 @@ export default function Hero() {
                 className="hidden"
               />
 
-              {heroData.hero_image && (
+              {localHeroData.main_image && (
                 <div>
                   <Label htmlFor="image-url">Or enter image URL:</Label>
                   <Input
                     id="image-url"
-                    value={heroData.hero_image}
-                    onChange={(e) =>
-                      setHeroData((prev) => ({
-                        ...prev,
-                        hero_image: e.target.value,
-                      }))
-                    }
+                    value={localHeroData.main_image}
+                    onChange={(e) => handleImageChange(e.target.value)}
                     placeholder="https://example.com/image.jpg"
                     className="mt-1"
                   />
