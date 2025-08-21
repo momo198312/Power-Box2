@@ -37,8 +37,15 @@ import { useExitIntent } from "@/hooks/use-exit-intent";
 export default function Index() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [showExitIntent, setShowExitIntent] = useState(false);
-  // Professional pricing
-  const [salePrice] = useState(31.95);
+
+  // Dynamic data hooks
+  const { heroData } = useHero();
+  const { whyChooseData } = useWhyChoose();
+  const { productGalleryData } = useProductGallery();
+  const { trustData } = useTrust();
+  const { reviewsData } = useReviews();
+  const { offerPricingData } = useOfferPricing();
+  const { footerData } = useFooter();
 
   // Tracking hook
   const { trackViewContent, trackAddToCart } = useTracking();
