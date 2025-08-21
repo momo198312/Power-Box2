@@ -705,19 +705,19 @@ export default function Index() {
           __html: JSON.stringify({
             "@context": "https://schema.org/",
             "@type": "Product",
-            name: "Nutritious Snack Box with Breakfast Bars and Delicious Chips | Gift A Snack (42 Count)",
+            name: heroData.title,
             brand: {
               "@type": "Brand",
               name: "Gift-A-Snack",
             },
-            image: productImages,
+            image: productGalleryData.images.map(img => img.url),
             description:
               "Nutritious snack box with breakfast bars and delicious chips, perfect for all ages. Comes with attractive packaging and heartwarming greeting card.",
             sku: "GAS-42-NUTRITIOUS",
             aggregateRating: {
               "@type": "AggregateRating",
-              ratingValue: "4.6",
-              reviewCount: "23",
+              ratingValue: heroData.rating.toString(),
+              reviewCount: heroData.reviews_count.toString(),
               bestRating: "5",
               worstRating: "1",
             },
@@ -725,7 +725,7 @@ export default function Index() {
               "@type": "Offer",
               url: walmartUrl,
               priceCurrency: "USD",
-              price: salePrice.toString(),
+              price: heroData.sale_price.toString(),
               availability: "https://schema.org/InStock",
               seller: {
                 "@type": "Organization",
