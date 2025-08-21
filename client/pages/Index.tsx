@@ -262,56 +262,12 @@ export default function Index() {
             </h2>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {[
-                {
-                  icon: Package,
-                  title: "Variety of Snacks",
-                  desc: "Perfect mix of breakfast bars and savory snacks for any time of day",
-                  color: "blue",
-                  image:
-                    "https://cdn.builder.io/api/v1/image/assets%2F79b7dfd5cb0f4ca0b96e836c27c6ef40%2F4d9abe9f679440fcb3470285697707f4?format=webp&width=800",
-                },
-                {
-                  icon: Gift,
-                  title: "High-End Packaging",
-                  desc: "Attractive and professional packaging that makes a great impression",
-                  color: "purple",
-                  image:
-                    "https://cdn.builder.io/api/v1/image/assets%2F79b7dfd5cb0f4ca0b96e836c27c6ef40%2F6305c43f8b6449fc8926c50b002e25fe?format=webp&width=800",
-                },
-                {
-                  icon: Zap,
-                  title: "Grab-and-Go Convenience",
-                  desc: "Individually packaged snacks perfect for busy lifestyles",
-                  color: "green",
-                  image:
-                    "https://cdn.builder.io/api/v1/image/assets%2F79b7dfd5cb0f4ca0b96e836c27c6ef40%2F26b950db7e9644baa7113c5a0046d0fa?format=webp&width=800",
-                },
-                {
-                  icon: Users,
-                  title: "Suitable for All Ages",
-                  desc: "Perfect for adults, teens, and college students alike",
-                  color: "orange",
-                  image:
-                    "https://cdn.builder.io/api/v1/image/assets%2F79b7dfd5cb0f4ca0b96e836c27c6ef40%2Fa7c068e933744309b8f41ed0726156a2?format=webp&width=800",
-                },
-                {
-                  icon: Heart,
-                  title: "Heartwarming Greeting Card",
-                  desc: "Comes with a special greeting card to show you care",
-                  color: "red",
-                  image:
-                    "https://cdn.builder.io/api/v1/image/assets%2F79b7dfd5cb0f4ca0b96e836c27c6ef40%2F19d8d6717d2a4dc6b633c9494573527a?format=webp&width=800",
-                },
-                {
-                  icon: BadgeCheck,
-                  title: "42 Count Value",
-                  desc: "Generous quantity ensuring lasting satisfaction and value",
-                  color: "indigo",
-                  image:
-                    "https://cdn.builder.io/api/v1/image/assets%2F79b7dfd5cb0f4ca0b96e836c27c6ef40%2F74bff8b15ba640b1acf1428f6b9b71b9?format=webp&width=800",
-                },
-              ].map((benefit, index) => (
+              {whyChooseData.benefits.map((benefit, index) => {
+                // Map benefit icons for backward compatibility
+                const iconMap = [Package, Gift, Zap, Users, Heart, BadgeCheck];
+                const IconComponent = iconMap[index % iconMap.length] || Package;
+
+                return (
                 <motion.div
                   key={index}
                   whileHover={{ scale: 1.02 }}
@@ -334,7 +290,7 @@ export default function Index() {
 
                     {/* Icon positioned in top-right corner on image */}
                     <div className="absolute top-4 right-4 bg-white bg-opacity-90 backdrop-blur-sm rounded-full w-12 h-12 flex items-center justify-center shadow-lg z-10">
-                      <benefit.icon
+                      <IconComponent
                         className={`h-6 w-6 ${
                           benefit.color === "blue"
                             ? "text-blue-600"
@@ -358,11 +314,12 @@ export default function Index() {
                       {benefit.title}
                     </h3>
                     <p className="text-gray-600 leading-relaxed text-sm">
-                      {benefit.desc}
+                      {benefit.description}
                     </p>
                   </div>
                 </motion.div>
-              ))}
+                );
+              })}
             </div>
 
             {/* CTA after Benefits */}
