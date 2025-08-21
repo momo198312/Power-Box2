@@ -133,15 +133,15 @@ export default function Index() {
                     {[...Array(5)].map((_, i) => (
                       <Star
                         key={i}
-                        className={`h-4 w-4 sm:h-5 sm:w-5 ${i < 4 || (i === 4 && i < 4.6) ? "text-yellow-400 fill-current" : "text-gray-300"}`}
+                        className={`h-4 w-4 sm:h-5 sm:w-5 ${i < Math.floor(heroData.rating) || (i === Math.floor(heroData.rating) && i < heroData.rating) ? "text-yellow-400 fill-current" : "text-gray-300"}`}
                       />
                     ))}
                   </div>
                   <span className="text-base sm:text-lg font-semibold text-gray-700">
-                    4.6 ⭐
+                    {heroData.rating} ⭐
                   </span>
                   <span className="text-sm sm:text-base text-gray-600">
-                    from 23 reviews
+                    from {heroData.reviews_count} reviews
                   </span>
                 </div>
 
