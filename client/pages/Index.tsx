@@ -356,39 +356,42 @@ export default function Index() {
                     </div>
                   </div>
                   <h3 className="text-xl font-bold mb-2">
-                    Official Walmart Seller
+                    {trustData.walmart_info.text}
                   </h3>
                   <p className="text-blue-100">
-                    Secure checkout and fast delivery
+                    {trustData.walmart_info.subtext}
                   </p>
                 </div>
 
                 {/* Seller Rating */}
                 <div className="text-center">
                   <div className="bg-white/20 backdrop-blur rounded-xl p-6">
-                    <h3 className="text-2xl font-bold mb-2">Pro Seller</h3>
+                    <h3 className="text-2xl font-bold mb-2">{trustData.seller_info.name}</h3>
                     <div className="flex items-center justify-center gap-2 mb-2">
                       <div className="flex">
-                        {/* 4 full stars */}
-                        {[...Array(4)].map((_, i) => (
-                          <Star
-                            key={i}
-                            className="h-5 w-5 text-yellow-400 fill-current"
-                          />
-                        ))}
-                        {/* 1 partially filled star (75%) */}
-                        <div className="relative">
-                          <Star className="h-5 w-5 text-gray-300" />
-                          <div
-                            className="absolute inset-0 overflow-hidden"
-                            style={{ width: "75%" }}
-                          >
-                            <Star className="h-5 w-5 text-yellow-400 fill-current" />
-                          </div>
-                        </div>
+                        {[...Array(5)].map((_, i) => {
+                          const rating = trustData.seller_info.rating;
+                          const isFullStar = i < Math.floor(rating);
+                          const isPartialStar = i === Math.floor(rating) && rating % 1 !== 0;
+                          const partialWidth = isPartialStar ? `${(rating % 1) * 100}%` : '0%';
+
+                          return (
+                            <div key={i} className="relative">
+                              <Star className="h-5 w-5 text-gray-300" />
+                              {(isFullStar || isPartialStar) && (
+                                <div
+                                  className="absolute inset-0 overflow-hidden"
+                                  style={{ width: isFullStar ? '100%' : partialWidth }}
+                                >
+                                  <Star className="h-5 w-5 text-yellow-400 fill-current" />
+                                </div>
+                              )}
+                            </div>
+                          );
+                        })}
                       </div>
                     </div>
-                    <p className="text-blue-100">from 570 reviews</p>
+                    <p className="text-blue-100">from {trustData.seller_info.reviews_count} reviews</p>
                   </div>
                 </div>
 
@@ -398,10 +401,10 @@ export default function Index() {
                     <Shield className="h-8 w-8 text-white" />
                   </div>
                   <h3 className="text-xl font-bold mb-2">
-                    Free 90-Day Returns
+                    {trustData.guarantee.text}
                   </h3>
                   <p className="text-blue-100">
-                    Shop with confidence - easy returns
+                    {trustData.guarantee.subtext}
                   </p>
                 </div>
               </div>
