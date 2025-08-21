@@ -432,10 +432,10 @@ export default function Hero() {
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center">
-                {heroData.hero_image ? (
+                {localHeroData.main_image ? (
                   <div className="space-y-4">
                     <img
-                      src={heroData.hero_image}
+                      src={localHeroData.main_image}
                       alt="Hero preview"
                       className="max-w-full h-32 object-contain mx-auto rounded"
                     />
@@ -478,17 +478,14 @@ export default function Hero() {
                 className="hidden"
               />
 
-              {heroData.hero_image && (
+              {localHeroData.main_image && (
                 <div>
                   <Label htmlFor="image-url">Or enter image URL:</Label>
                   <Input
                     id="image-url"
-                    value={heroData.hero_image}
+                    value={localHeroData.main_image}
                     onChange={(e) =>
-                      setHeroData((prev) => ({
-                        ...prev,
-                        hero_image: e.target.value,
-                      }))
+                      handleImageChange(e.target.value)
                     }
                     placeholder="https://example.com/image.jpg"
                     className="mt-1"
