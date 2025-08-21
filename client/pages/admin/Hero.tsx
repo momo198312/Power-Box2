@@ -40,7 +40,10 @@ export default function Hero() {
   };
 
   const adjustRating = (increment: number) => {
-    const newRating = Math.max(0, Math.min(5, localHeroData.rating + increment));
+    const newRating = Math.max(
+      0,
+      Math.min(5, localHeroData.rating + increment),
+    );
     setLocalHeroData((prev) => ({ ...prev, rating: newRating }));
   };
 
@@ -243,15 +246,17 @@ export default function Hero() {
                       className={cn(
                         "h-5 w-5",
                         i < Math.floor(localHeroData.rating)
-                      ? "text-yellow-400 fill-current"
-                      : i < localHeroData.rating
-                        ? "text-yellow-400 fill-current"
-                        : "text-gray-300",
+                          ? "text-yellow-400 fill-current"
+                          : i < localHeroData.rating
+                            ? "text-yellow-400 fill-current"
+                            : "text-gray-300",
                       )}
                     />
                   ))}
                 </div>
-                <Badge variant="secondary">{localHeroData.rating.toFixed(1)}</Badge>
+                <Badge variant="secondary">
+                  {localHeroData.rating.toFixed(1)}
+                </Badge>
               </div>
             </CardContent>
           </Card>
@@ -311,7 +316,8 @@ export default function Hero() {
                   </Badge>
                 </div>
                 <p className="text-xs text-gray-500 mt-2">
-                  Note: Regular price is automatically calculated as sale price × 1.3
+                  Note: Regular price is automatically calculated as sale price
+                  × 1.3
                 </p>
               </div>
             </CardContent>
@@ -484,9 +490,7 @@ export default function Hero() {
                   <Input
                     id="image-url"
                     value={localHeroData.main_image}
-                    onChange={(e) =>
-                      handleImageChange(e.target.value)
-                    }
+                    onChange={(e) => handleImageChange(e.target.value)}
                     placeholder="https://example.com/image.jpg"
                     className="mt-1"
                   />

@@ -60,7 +60,8 @@ const defaultReviewsData: ReviewsData = {
 const ReviewsContext = createContext<ReviewsContextType | undefined>(undefined);
 
 export function ReviewsProvider({ children }: { children: ReactNode }) {
-  const [reviewsData, setReviewsData] = useState<ReviewsData>(defaultReviewsData);
+  const [reviewsData, setReviewsData] =
+    useState<ReviewsData>(defaultReviewsData);
   const [isLoading, setIsLoading] = useState(true);
 
   const loadReviewsData = async () => {
@@ -88,8 +89,13 @@ export function ReviewsProvider({ children }: { children: ReactNode }) {
         setReviewsData({ ...defaultReviewsData, ...data.content });
       }
     } catch (error) {
-      console.error("Database connection error for reviews:", error instanceof Error ? error.message : String(error));
-      console.info("Using default reviews data due to database connection issue");
+      console.error(
+        "Database connection error for reviews:",
+        error instanceof Error ? error.message : String(error),
+      );
+      console.info(
+        "Using default reviews data due to database connection issue",
+      );
     } finally {
       setIsLoading(false);
     }
@@ -104,7 +110,9 @@ export function ReviewsProvider({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <ReviewsContext.Provider value={{ reviewsData, updateReviewsData, isLoading }}>
+    <ReviewsContext.Provider
+      value={{ reviewsData, updateReviewsData, isLoading }}
+    >
       {children}
     </ReviewsContext.Provider>
   );

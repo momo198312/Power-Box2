@@ -52,7 +52,7 @@ export default function Index() {
 
   // Dynamic data from backend
   const walmartUrl = heroData.walmart_url;
-  const productImages = productGalleryData.images.map(img => img.url);
+  const productImages = productGalleryData.images.map((img) => img.url);
 
   const handleBuyClick = (location: string) => {
     // Track conversion event and redirect directly
@@ -155,7 +155,10 @@ export default function Index() {
                     />
                     <div className="flex flex-col">
                       {heroData.features.map((feature, index) => (
-                        <span key={index} className="text-xs sm:text-sm text-green-600 font-medium flex items-center gap-1">
+                        <span
+                          key={index}
+                          className="text-xs sm:text-sm text-green-600 font-medium flex items-center gap-1"
+                        >
                           <svg
                             className="w-3 h-3"
                             fill="currentColor"
@@ -265,59 +268,60 @@ export default function Index() {
               {whyChooseData.benefits.map((benefit, index) => {
                 // Map benefit icons for backward compatibility
                 const iconMap = [Package, Gift, Zap, Users, Heart, BadgeCheck];
-                const IconComponent = iconMap[index % iconMap.length] || Package;
+                const IconComponent =
+                  iconMap[index % iconMap.length] || Package;
 
                 return (
-                <motion.div
-                  key={index}
-                  whileHover={{ scale: 1.02 }}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ delay: index * 0.1, duration: 0.6 }}
-                  className="relative bg-white rounded-2xl shadow-lg border-2 hover:shadow-2xl transition-all duration-500 overflow-hidden"
-                  style={{ borderColor: "#007BFF" }}
-                >
-                  {/* Product Image - Full height of upper portion */}
-                  <div className="relative h-64 group overflow-hidden">
-                    <img
-                      src={benefit.image}
-                      alt={benefit.title}
-                      className="w-full h-full object-cover transition-all duration-500 group-hover:scale-110"
-                      loading="lazy"
-                    />
-                    {/* Dark overlay on hover */}
-                    <div className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-25 transition-all duration-500"></div>
-
-                    {/* Icon positioned in top-right corner on image */}
-                    <div className="absolute top-4 right-4 bg-white bg-opacity-90 backdrop-blur-sm rounded-full w-12 h-12 flex items-center justify-center shadow-lg z-10">
-                      <IconComponent
-                        className={`h-6 w-6 ${
-                          benefit.color === "blue"
-                            ? "text-blue-600"
-                            : benefit.color === "purple"
-                              ? "text-purple-600"
-                              : benefit.color === "green"
-                                ? "text-green-600"
-                                : benefit.color === "orange"
-                                  ? "text-orange-600"
-                                  : benefit.color === "red"
-                                    ? "text-red-600"
-                                    : "text-indigo-600"
-                        }`}
+                  <motion.div
+                    key={index}
+                    whileHover={{ scale: 1.02 }}
+                    initial={{ opacity: 0, y: 30 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    transition={{ delay: index * 0.1, duration: 0.6 }}
+                    className="relative bg-white rounded-2xl shadow-lg border-2 hover:shadow-2xl transition-all duration-500 overflow-hidden"
+                    style={{ borderColor: "#007BFF" }}
+                  >
+                    {/* Product Image - Full height of upper portion */}
+                    <div className="relative h-64 group overflow-hidden">
+                      <img
+                        src={benefit.image}
+                        alt={benefit.title}
+                        className="w-full h-full object-cover transition-all duration-500 group-hover:scale-110"
+                        loading="lazy"
                       />
-                    </div>
-                  </div>
+                      {/* Dark overlay on hover */}
+                      <div className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-25 transition-all duration-500"></div>
 
-                  {/* Text content at bottom */}
-                  <div className="p-6 text-center">
-                    <h3 className="text-lg font-semibold text-gray-900 mb-3 leading-tight">
-                      {benefit.title}
-                    </h3>
-                    <p className="text-gray-600 leading-relaxed text-sm">
-                      {benefit.description}
-                    </p>
-                  </div>
-                </motion.div>
+                      {/* Icon positioned in top-right corner on image */}
+                      <div className="absolute top-4 right-4 bg-white bg-opacity-90 backdrop-blur-sm rounded-full w-12 h-12 flex items-center justify-center shadow-lg z-10">
+                        <IconComponent
+                          className={`h-6 w-6 ${
+                            benefit.color === "blue"
+                              ? "text-blue-600"
+                              : benefit.color === "purple"
+                                ? "text-purple-600"
+                                : benefit.color === "green"
+                                  ? "text-green-600"
+                                  : benefit.color === "orange"
+                                    ? "text-orange-600"
+                                    : benefit.color === "red"
+                                      ? "text-red-600"
+                                      : "text-indigo-600"
+                          }`}
+                        />
+                      </div>
+                    </div>
+
+                    {/* Text content at bottom */}
+                    <div className="p-6 text-center">
+                      <h3 className="text-lg font-semibold text-gray-900 mb-3 leading-tight">
+                        {benefit.title}
+                      </h3>
+                      <p className="text-gray-600 leading-relaxed text-sm">
+                        {benefit.description}
+                      </p>
+                    </div>
+                  </motion.div>
                 );
               })}
             </div>
@@ -366,14 +370,19 @@ export default function Index() {
                 {/* Seller Rating */}
                 <div className="text-center">
                   <div className="bg-white/20 backdrop-blur rounded-xl p-6">
-                    <h3 className="text-2xl font-bold mb-2">{trustData.seller_info.name}</h3>
+                    <h3 className="text-2xl font-bold mb-2">
+                      {trustData.seller_info.name}
+                    </h3>
                     <div className="flex items-center justify-center gap-2 mb-2">
                       <div className="flex">
                         {[...Array(5)].map((_, i) => {
                           const rating = trustData.seller_info.rating;
                           const isFullStar = i < Math.floor(rating);
-                          const isPartialStar = i === Math.floor(rating) && rating % 1 !== 0;
-                          const partialWidth = isPartialStar ? `${(rating % 1) * 100}%` : '0%';
+                          const isPartialStar =
+                            i === Math.floor(rating) && rating % 1 !== 0;
+                          const partialWidth = isPartialStar
+                            ? `${(rating % 1) * 100}%`
+                            : "0%";
 
                           return (
                             <div key={i} className="relative">
@@ -381,7 +390,9 @@ export default function Index() {
                               {(isFullStar || isPartialStar) && (
                                 <div
                                   className="absolute inset-0 overflow-hidden"
-                                  style={{ width: isFullStar ? '100%' : partialWidth }}
+                                  style={{
+                                    width: isFullStar ? "100%" : partialWidth,
+                                  }}
                                 >
                                   <Star className="h-5 w-5 text-yellow-400 fill-current" />
                                 </div>
@@ -391,7 +402,9 @@ export default function Index() {
                         })}
                       </div>
                     </div>
-                    <p className="text-blue-100">from {trustData.seller_info.reviews_count} reviews</p>
+                    <p className="text-blue-100">
+                      from {trustData.seller_info.reviews_count} reviews
+                    </p>
                   </div>
                 </div>
 
@@ -403,9 +416,7 @@ export default function Index() {
                   <h3 className="text-xl font-bold mb-2">
                     {trustData.guarantee.text}
                   </h3>
-                  <p className="text-blue-100">
-                    {trustData.guarantee.subtext}
-                  </p>
+                  <p className="text-blue-100">{trustData.guarantee.subtext}</p>
                 </div>
               </div>
 
@@ -456,9 +467,7 @@ export default function Index() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
                   <div className="absolute bottom-4 left-4 text-white">
-                    <h3 className="font-semibold text-lg">
-                      {image.title}
-                    </h3>
+                    <h3 className="font-semibold text-lg">{image.title}</h3>
                   </div>
                 </motion.div>
               ))}
@@ -543,7 +552,9 @@ export default function Index() {
               >
                 <img
                   src={productGalleryData.images[0]?.url}
-                  alt={productGalleryData.images[0]?.alt || 'Nutritious Snack Box'}
+                  alt={
+                    productGalleryData.images[0]?.alt || "Nutritious Snack Box"
+                  }
                   className="w-full max-w-md mx-auto lg:mx-0 rounded-2xl shadow-2xl"
                   loading="lazy"
                   width={400}
@@ -599,8 +610,18 @@ export default function Index() {
                 {/* Trust Bar */}
                 <div className="flex flex-col sm:flex-row items-center justify-center gap-4 text-sm text-gray-600">
                   {offerPricingData.trust_elements.map((element, index) => {
-                    const IconComponent = element.icon === 'Shield' ? Shield : element.icon === 'Truck' ? Truck : BadgeCheck;
-                    const iconColor = element.icon === 'Shield' ? 'text-green-600' : element.icon === 'Truck' ? 'text-blue-600' : 'text-purple-600';
+                    const IconComponent =
+                      element.icon === "Shield"
+                        ? Shield
+                        : element.icon === "Truck"
+                          ? Truck
+                          : BadgeCheck;
+                    const iconColor =
+                      element.icon === "Shield"
+                        ? "text-green-600"
+                        : element.icon === "Truck"
+                          ? "text-blue-600"
+                          : "text-purple-600";
 
                     return (
                       <div key={index} className="flex items-center gap-2">
@@ -623,15 +644,15 @@ export default function Index() {
                 // Map social icons
                 const getIcon = (iconName: string) => {
                   switch (iconName) {
-                    case 'Facebook':
+                    case "Facebook":
                       return <Facebook className="h-8 w-8" />;
-                    case 'Instagram':
+                    case "Instagram":
                       return <Instagram className="h-8 w-8" />;
-                    case 'Twitter':
+                    case "Twitter":
                       return <Twitter className="h-8 w-8" />;
-                    case 'Youtube':
+                    case "Youtube":
                       return <Youtube className="h-8 w-8" />;
-                    case 'TikTok':
+                    case "TikTok":
                       return (
                         <svg
                           className="h-8 w-8"
@@ -648,18 +669,18 @@ export default function Index() {
 
                 const getHoverColor = (iconName: string) => {
                   switch (iconName) {
-                    case 'Facebook':
-                      return 'hover:text-white';
-                    case 'Instagram':
-                      return 'hover:text-pink-400';
-                    case 'Twitter':
-                      return 'hover:text-blue-400';
-                    case 'Youtube':
-                      return 'hover:text-red-400';
-                    case 'TikTok':
-                      return 'hover:text-white';
+                    case "Facebook":
+                      return "hover:text-white";
+                    case "Instagram":
+                      return "hover:text-pink-400";
+                    case "Twitter":
+                      return "hover:text-blue-400";
+                    case "Youtube":
+                      return "hover:text-red-400";
+                    case "TikTok":
+                      return "hover:text-white";
                     default:
-                      return 'hover:text-white';
+                      return "hover:text-white";
                   }
                 };
 
@@ -710,7 +731,7 @@ export default function Index() {
               "@type": "Brand",
               name: "Gift-A-Snack",
             },
-            image: productGalleryData.images.map(img => img.url),
+            image: productGalleryData.images.map((img) => img.url),
             description:
               "Nutritious snack box with breakfast bars and delicious chips, perfect for all ages. Comes with attractive packaging and heartwarming greeting card.",
             sku: "GAS-42-NUTRITIOUS",

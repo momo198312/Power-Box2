@@ -45,10 +45,13 @@ const defaultProductGalleryData: ProductGalleryData = {
   ],
 };
 
-const ProductGalleryContext = createContext<ProductGalleryContextType | undefined>(undefined);
+const ProductGalleryContext = createContext<
+  ProductGalleryContextType | undefined
+>(undefined);
 
 export function ProductGalleryProvider({ children }: { children: ReactNode }) {
-  const [productGalleryData, setProductGalleryData] = useState<ProductGalleryData>(defaultProductGalleryData);
+  const [productGalleryData, setProductGalleryData] =
+    useState<ProductGalleryData>(defaultProductGalleryData);
   const [isLoading, setIsLoading] = useState(true);
 
   const loadProductGalleryData = async () => {
@@ -68,10 +71,15 @@ export function ProductGalleryProvider({ children }: { children: ReactNode }) {
       }
 
       if (data && data.content) {
-        setProductGalleryData({ ...defaultProductGalleryData, ...data.content });
+        setProductGalleryData({
+          ...defaultProductGalleryData,
+          ...data.content,
+        });
       }
     } catch (error) {
-      console.info("Using default product gallery data due to database connection issue");
+      console.info(
+        "Using default product gallery data due to database connection issue",
+      );
     } finally {
       setIsLoading(false);
     }
@@ -86,7 +94,9 @@ export function ProductGalleryProvider({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <ProductGalleryContext.Provider value={{ productGalleryData, updateProductGalleryData, isLoading }}>
+    <ProductGalleryContext.Provider
+      value={{ productGalleryData, updateProductGalleryData, isLoading }}
+    >
       {children}
     </ProductGalleryContext.Provider>
   );
@@ -95,7 +105,9 @@ export function ProductGalleryProvider({ children }: { children: ReactNode }) {
 export function useProductGallery() {
   const context = useContext(ProductGalleryContext);
   if (context === undefined) {
-    throw new Error("useProductGallery must be used within a ProductGalleryProvider");
+    throw new Error(
+      "useProductGallery must be used within a ProductGalleryProvider",
+    );
   }
   return context;
 }

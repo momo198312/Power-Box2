@@ -55,10 +55,14 @@ const defaultOfferPricingData: OfferPricingData = {
   ],
 };
 
-const OfferPricingContext = createContext<OfferPricingContextType | undefined>(undefined);
+const OfferPricingContext = createContext<OfferPricingContextType | undefined>(
+  undefined,
+);
 
 export function OfferPricingProvider({ children }: { children: ReactNode }) {
-  const [offerPricingData, setOfferPricingData] = useState<OfferPricingData>(defaultOfferPricingData);
+  const [offerPricingData, setOfferPricingData] = useState<OfferPricingData>(
+    defaultOfferPricingData,
+  );
   const [isLoading, setIsLoading] = useState(true);
 
   const loadOfferPricingData = async () => {
@@ -86,8 +90,13 @@ export function OfferPricingProvider({ children }: { children: ReactNode }) {
         setOfferPricingData({ ...defaultOfferPricingData, ...data.content });
       }
     } catch (error) {
-      console.error("Database connection error for offer pricing:", error instanceof Error ? error.message : String(error));
-      console.info("Using default offer pricing data due to database connection issue");
+      console.error(
+        "Database connection error for offer pricing:",
+        error instanceof Error ? error.message : String(error),
+      );
+      console.info(
+        "Using default offer pricing data due to database connection issue",
+      );
     } finally {
       setIsLoading(false);
     }
@@ -102,7 +111,9 @@ export function OfferPricingProvider({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <OfferPricingContext.Provider value={{ offerPricingData, updateOfferPricingData, isLoading }}>
+    <OfferPricingContext.Provider
+      value={{ offerPricingData, updateOfferPricingData, isLoading }}
+    >
       {children}
     </OfferPricingContext.Provider>
   );
@@ -111,7 +122,9 @@ export function OfferPricingProvider({ children }: { children: ReactNode }) {
 export function useOfferPricing() {
   const context = useContext(OfferPricingContext);
   if (context === undefined) {
-    throw new Error("useOfferPricing must be used within a OfferPricingProvider");
+    throw new Error(
+      "useOfferPricing must be used within a OfferPricingProvider",
+    );
   }
   return context;
 }

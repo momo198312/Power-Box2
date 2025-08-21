@@ -23,9 +23,7 @@ export function DataProvider({ children }: DataProviderProps) {
               <TrustProvider>
                 <ReviewsProvider>
                   <OfferPricingProvider>
-                    <FooterProvider>
-                      {children}
-                    </FooterProvider>
+                    <FooterProvider>{children}</FooterProvider>
                   </OfferPricingProvider>
                 </ReviewsProvider>
               </TrustProvider>
