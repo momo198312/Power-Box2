@@ -183,7 +183,7 @@ export default function Hero() {
             </CardHeader>
             <CardContent>
               <Textarea
-                value={heroData.title}
+                value={localHeroData.title}
                 onChange={(e) => handleTitleChange(e.target.value)}
                 placeholder="Enter the main hero title..."
                 className="min-h-[100px]"
