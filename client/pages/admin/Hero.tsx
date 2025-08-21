@@ -402,7 +402,7 @@ export default function Hero() {
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
-              {heroData.features.map((feature, index) => (
+              {localHeroData.features.map((feature, index) => (
                 <div key={index} className="flex items-center gap-2">
                   <div className="flex-1">
                     <Input
@@ -415,7 +415,7 @@ export default function Hero() {
                     variant="outline"
                     size="sm"
                     onClick={() => removeFeature(index)}
-                    disabled={heroData.features.length === 1}
+                    disabled={localHeroData.features.length === 1}
                     className="text-red-600 hover:text-red-700"
                   >
                     <Trash2 className="w-4 h-4" />
