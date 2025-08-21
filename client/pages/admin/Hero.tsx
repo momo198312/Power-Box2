@@ -206,7 +206,7 @@ export default function Hero() {
                     min="0"
                     max="5"
                     step="0.1"
-                    value={heroData.rating}
+                    value={localHeroData.rating}
                     onChange={(e) => handleRatingChange(e.target.value)}
                     className="mt-1"
                   />
@@ -218,7 +218,7 @@ export default function Hero() {
                       variant="outline"
                       size="sm"
                       onClick={() => adjustRating(-0.1)}
-                      disabled={heroData.rating <= 0}
+                      disabled={localHeroData.rating <= 0}
                     >
                       -
                     </Button>
@@ -226,7 +226,7 @@ export default function Hero() {
                       variant="outline"
                       size="sm"
                       onClick={() => adjustRating(0.1)}
-                      disabled={heroData.rating >= 5}
+                      disabled={localHeroData.rating >= 5}
                     >
                       +
                     </Button>
@@ -242,16 +242,16 @@ export default function Hero() {
                       key={i}
                       className={cn(
                         "h-5 w-5",
-                        i < Math.floor(heroData.rating)
-                          ? "text-yellow-400 fill-current"
-                          : i < heroData.rating
-                            ? "text-yellow-400 fill-current"
-                            : "text-gray-300",
+                        i < Math.floor(localHeroData.rating)
+                      ? "text-yellow-400 fill-current"
+                      : i < localHeroData.rating
+                        ? "text-yellow-400 fill-current"
+                        : "text-gray-300",
                       )}
                     />
                   ))}
                 </div>
-                <Badge variant="secondary">{heroData.rating.toFixed(1)}</Badge>
+                <Badge variant="secondary">{localHeroData.rating.toFixed(1)}</Badge>
               </div>
             </CardContent>
           </Card>
@@ -268,13 +268,13 @@ export default function Hero() {
                   id="reviews"
                   type="number"
                   min="0"
-                  value={heroData.reviews_count}
+                  value={localHeroData.reviews_count}
                   onChange={(e) => handleReviewsCountChange(e.target.value)}
                   className="w-24"
                 />
               </div>
               <p className="text-sm text-gray-500 mt-2">
-                Preview: "from {heroData.reviews_count} reviews"
+                Preview: "from {localHeroData.reviews_count} reviews"
               </p>
             </CardContent>
           </Card>
