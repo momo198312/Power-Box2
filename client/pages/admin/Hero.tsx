@@ -324,60 +324,59 @@ export default function Hero() {
             </CardHeader>
             <CardContent className="space-y-4">
               <div>
-                <Label htmlFor="btn1-label">Button 1 - Label</Label>
+                <Label htmlFor="primary-cta">Primary Button Text</Label>
                 <Input
-                  id="btn1-label"
-                  value={heroData.buttons.view_product_details.label}
-                  onChange={(e) =>
-                    handleButtonChange(
-                      "view_product_details",
-                      "label",
-                      e.target.value,
-                    )
-                  }
+                  id="primary-cta"
+                  value={localHeroData.primary_cta}
+                  onChange={(e) => handlePrimaryCTAChange(e.target.value)}
                   className="mt-1"
+                  placeholder="View Product Details"
                 />
               </div>
+
               <div>
-                <Label htmlFor="btn1-popup">Button 1 - Popup Modal Link</Label>
+                <Label htmlFor="secondary-cta">Secondary Button Text</Label>
                 <Input
-                  id="btn1-popup"
-                  value={heroData.buttons.view_product_details.popup_link}
-                  onChange={(e) =>
-                    handleButtonChange(
-                      "view_product_details",
-                      "popup_link",
-                      e.target.value,
-                    )
-                  }
-                  placeholder="Enter popup modal link..."
+                  id="secondary-cta"
+                  value={localHeroData.secondary_cta}
+                  onChange={(e) => handleSecondaryCTAChange(e.target.value)}
                   className="mt-1"
+                  placeholder="Learn More About This Product"
                 />
               </div>
 
               <Separator />
 
               <div>
-                <Label htmlFor="btn2-label">Button 2 - Label</Label>
+                <Label htmlFor="delivery-text">Delivery Text</Label>
                 <Input
-                  id="btn2-label"
-                  value={heroData.buttons.learn_more.label}
-                  onChange={(e) =>
-                    handleButtonChange("learn_more", "label", e.target.value)
-                  }
+                  id="delivery-text"
+                  value={localHeroData.delivery_text}
+                  onChange={(e) => handleDeliveryTextChange(e.target.value)}
                   className="mt-1"
+                  placeholder="Fast & reliable delivery"
                 />
               </div>
+
               <div>
-                <Label htmlFor="btn2-url">Button 2 - URL</Label>
+                <Label htmlFor="urgency-text">Urgency Text</Label>
                 <Input
-                  id="btn2-url"
-                  value={heroData.buttons.learn_more.url}
-                  onChange={(e) =>
-                    handleButtonChange("learn_more", "url", e.target.value)
-                  }
-                  placeholder="https://example.com"
+                  id="urgency-text"
+                  value={localHeroData.urgency_text}
+                  onChange={(e) => handleUrgencyTextChange(e.target.value)}
                   className="mt-1"
+                  placeholder="Limited stock available"
+                />
+              </div>
+
+              <div>
+                <Label htmlFor="walmart-url">Walmart URL</Label>
+                <Input
+                  id="walmart-url"
+                  value={localHeroData.walmart_url}
+                  onChange={(e) => handleWalmartUrlChange(e.target.value)}
+                  className="mt-1"
+                  placeholder="https://www.walmart.com/..."
                 />
               </div>
             </CardContent>
