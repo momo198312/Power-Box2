@@ -519,7 +519,7 @@ export default function Index() {
                 transition={{ duration: 0.8, delay: 0.6 }}
                 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 mb-4 leading-tight"
               >
-                Ready to Fuel Your Day?
+                {offerPricingData.title}
               </motion.h2>
 
               <motion.p
@@ -528,7 +528,7 @@ export default function Index() {
                 transition={{ duration: 0.8, delay: 0.8 }}
                 className="text-lg sm:text-xl text-gray-600 max-w-2xl mx-auto"
               >
-                Get your 42-count nutritious snack box today!
+                {offerPricingData.subtitle}
               </motion.p>
             </div>
 
@@ -542,8 +542,8 @@ export default function Index() {
                 className="text-center lg:text-left"
               >
                 <img
-                  src={productImages[0]}
-                  alt="Nutritious Snack Box"
+                  src={productGalleryData.images[0]?.url}
+                  alt={productGalleryData.images[0]?.alt || 'Nutritious Snack Box'}
                   className="w-full max-w-md mx-auto lg:mx-0 rounded-2xl shadow-2xl"
                   loading="lazy"
                   width={400}
@@ -563,7 +563,7 @@ export default function Index() {
                   {/* Price at Top */}
                   <div className="text-center mb-6">
                     <PricingDisplay
-                      salePrice={salePrice}
+                      salePrice={offerPricingData.sale_price}
                       size="lg"
                       className="[&>div:first-child>span:last-child]:text-4xl sm:[&>div:first-child>span:last-child]:text-5xl [&>div:first-child>span:last-child]:font-bold [&>div:first-child>span:last-child]:text-green-600"
                     />
@@ -571,13 +571,7 @@ export default function Index() {
 
                   {/* Benefits with Checkmarks */}
                   <div className="space-y-3">
-                    {[
-                      "42 premium snacks included",
-                      "Fresh & high-quality snacks from top brands",
-                      "Perfect for gifting or office sharing",
-                      "Fast & reliable delivery nationwide",
-                      "Greeting card included",
-                    ].map((benefit, index) => (
+                    {offerPricingData.benefits.map((benefit, index) => (
                       <div key={index} className="flex items-center gap-3">
                         <div className="bg-green-100 rounded-full p-1 flex-shrink-0">
                           <Check className="h-4 w-4 text-green-600" />
@@ -598,24 +592,23 @@ export default function Index() {
                   sparkPosition="left"
                   className="w-full px-8 py-6 mb-6 touch-manipulation"
                 >
-                  Get Your Snack Box Now
+                  {offerPricingData.cta_text}
                   <ShoppingCart className="ml-3 h-6 w-6" />
                 </Button>
 
                 {/* Trust Bar */}
                 <div className="flex flex-col sm:flex-row items-center justify-center gap-4 text-sm text-gray-600">
-                  <div className="flex items-center gap-2">
-                    <Shield className="h-5 w-5 text-green-600" />
-                    <span className="font-medium">Secure Payment</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Truck className="h-5 w-5 text-blue-600" />
-                    <span className="font-medium">Fast Shipping</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <BadgeCheck className="h-5 w-5 text-purple-600" />
-                    <span className="font-medium">Satisfaction Guaranteed</span>
-                  </div>
+                  {offerPricingData.trust_elements.map((element, index) => {
+                    const IconComponent = element.icon === 'Shield' ? Shield : element.icon === 'Truck' ? Truck : BadgeCheck;
+                    const iconColor = element.icon === 'Shield' ? 'text-green-600' : element.icon === 'Truck' ? 'text-blue-600' : 'text-purple-600';
+
+                    return (
+                      <div key={index} className="flex items-center gap-2">
+                        <IconComponent className={`h-5 w-5 ${iconColor}`} />
+                        <span className="font-medium">{element.text}</span>
+                      </div>
+                    );
+                  })}
                 </div>
               </motion.div>
             </div>
