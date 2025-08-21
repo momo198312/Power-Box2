@@ -120,15 +120,24 @@ export default function Hero() {
   const handleSave = async () => {
     setIsSaving(true);
     try {
-      // Here you would save to your backend/database
-      // For now, we'll just simulate a save operation
-      console.log("Saving hero data:", heroData);
+      console.log("Saving hero data:", localHeroData);
 
-      // Simulate API call
-      await new Promise((resolve) => setTimeout(resolve, 1000));
+      // Save to Supabase
+      const { data, error } = await supabase
+        .from("hero_section")
+        .upsert({
+          id: 1, // Use fixed ID for singleton pattern
+          content: localHeroData,
+          updated_at: new Date().toISOString(),
+        })
+        .select();
 
-      // You could save to localStorage, send to API, etc.
-      localStorage.setItem("hero_section", JSON.stringify(heroData));
+      if (error) {
+        throw error;
+      }
+
+      // Update the global state
+      updateHeroData(localHeroData);
 
       alert("Hero section saved successfully!");
     } catch (error) {
@@ -138,19 +147,6 @@ export default function Hero() {
       setIsSaving(false);
     }
   };
-
-  // Load data on component mount
-  useEffect(() => {
-    const savedData = localStorage.getItem("hero_section");
-    if (savedData) {
-      try {
-        const parsed = JSON.parse(savedData);
-        setHeroData(parsed);
-      } catch (error) {
-        console.error("Error loading saved data:", error);
-      }
-    }
-  }, []);
 
   return (
     <div className="space-y-6">
