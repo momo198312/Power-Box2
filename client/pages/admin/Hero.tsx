@@ -18,56 +18,15 @@ import { cn } from "@/lib/utils";
 import { useHero } from "@/hooks/use-hero";
 import { supabase } from "@/lib/supabaseClient";
 
-interface HeroData {
-  title: string;
-  rating: number;
-  reviews_count: number;
-  old_price: number;
-  new_price: number;
-  features: string[];
-  buttons: {
-    view_product_details: {
-      label: string;
-      popup_link: string;
-    };
-    learn_more: {
-      label: string;
-      url: string;
-    };
-  };
-  hero_image: string;
-}
-
-const defaultHeroData: HeroData = {
-  title:
-    "Nutritious Snack Box with Breakfast Bars and Delicious Chips | Gift A Snack (42 Count)",
-  rating: 4.6,
-  reviews_count: 23,
-  old_price: 42.99,
-  new_price: 31.95,
-  features: [
-    "Fresh & high-quality snacks",
-    "Walmart+ offer eligible",
-    "Fast & reliable delivery",
-    "Limited stock available",
-  ],
-  buttons: {
-    view_product_details: {
-      label: "View Product Details",
-      popup_link: "",
-    },
-    learn_more: {
-      label: "Learn More About This Product",
-      url: "",
-    },
-  },
-  hero_image: "",
-};
-
 export default function Hero() {
-  const [heroData, setHeroData] = useState<HeroData>(defaultHeroData);
-  const [isLoading, setIsLoading] = useState(false);
+  const { heroData, updateHeroData, isLoading } = useHero();
+  const [localHeroData, setLocalHeroData] = useState(heroData);
   const [isSaving, setIsSaving] = useState(false);
+
+  // Update local data when hero data changes
+  useEffect(() => {
+    setLocalHeroData(heroData);
+  }, [heroData]);
 
   const handleTitleChange = (value: string) => {
     setHeroData((prev) => ({ ...prev, title: value }));
