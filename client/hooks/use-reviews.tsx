@@ -74,7 +74,12 @@ export function ReviewsProvider({ children }: { children: ReactNode }) {
         if (error.code === "PGRST116" || error.code === "42P01") {
           console.info("Customer reviews table not found, using default data");
         } else {
-          console.error("Error loading reviews data:", error);
+          console.error("Error loading reviews data:", {
+            message: error.message,
+            code: error.code,
+            details: error.details,
+            hint: error.hint,
+          });
         }
         return;
       }
@@ -83,6 +88,7 @@ export function ReviewsProvider({ children }: { children: ReactNode }) {
         setReviewsData({ ...defaultReviewsData, ...data.content });
       }
     } catch (error) {
+      console.error("Database connection error for reviews:", error instanceof Error ? error.message : String(error));
       console.info("Using default reviews data due to database connection issue");
     } finally {
       setIsLoading(false);
